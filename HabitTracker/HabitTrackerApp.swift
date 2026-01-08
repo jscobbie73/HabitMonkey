@@ -1,32 +1,17 @@
-//
-//  HabitTrackerApp.swift
-//  HabitTracker
-//
-//  Created by Jason Scobbie on 1/7/26.
-//
-
 import SwiftUI
 import SwiftData
 
 @main
 struct HabitTrackerApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @StateObject private var notificationManager = NotificationManager()
+    @StateObject private var cloudSyncManager = CloudSyncManager()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(notificationManager)
+                .environmentObject(cloudSyncManager)
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(ModelContainer.shared)
     }
 }
